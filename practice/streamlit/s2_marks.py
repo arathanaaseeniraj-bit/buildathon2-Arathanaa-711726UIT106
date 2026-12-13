@@ -17,6 +17,19 @@ st.title("📊 Marks Table")
 
 col1, col2, col3 = st.columns(3)
 maths = col1.number_input("Maths", min_value=0, max_value=100, value=80)
+physics = col2.number_input("Physics", min_value=0, max_value=100, value=75)
+chemistry = col3.number_input("Chemistry", min_value=0, max_value=100, value=85)
+
+average = (maths + physics + chemistry) / 3
+
+st.metric("Average", f"{average:.1f}")
+
+data = {
+    "Subject": ["Maths", "Physics", "Chemistry"],
+    "Marks": [maths, physics, chemistry]
+}
+
+st.bar_chart(data, x="Subject", y="Marks")
 
 # TODO 1: make two more number inputs: physics in col2, chemistry in col3.
 #   Hint: copy the maths line above, then change the variable name, the column and the label.
