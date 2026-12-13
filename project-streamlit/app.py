@@ -1,59 +1,70 @@
-"""
-My Buildathon 2 project (Streamlit)
-TODO: change this line to your project name
-
-Run (terminal inside the project-streamlit folder):
-    streamlit run app.py
-
-This boilerplate already works: you type something, click Add, and it shows a list.
-Keep the 7-part structure, and replace the example parts with YOUR idea.
-"""
 import streamlit as st
 
-# ---------- 1. Page setup ----------
-# TODO: your app's name and an emoji
-st.set_page_config(page_title="My Project", page_icon="🚀")
+st.set_page_config(
+    page_title="Student Task Manager",
+    page_icon="📚"
+)
 
+st.title("📚 Student Task Manager")
+st.write("Manage your daily study tasks easily!")
 
-# ---------- 2. Memory (session_state) ----------
-# Everything your app must REMEMBER between clicks goes here.
-# (Remember: every click reruns this whole file from the top.)
-# TODO: add what your app needs, e.g. st.session_state.score = 0
-if "entries" not in st.session_state:
-    st.session_state.entries = []
+if "tasks" not in st.session_state:
+    st.session_state.tasks = []
 
+st.subheader("Add a New Task")
 
-# ---------- 3. Sidebar (optional) ----------
-with st.sidebar:
-    st.header("About")
-    st.write("TODO: one line about your app, and your name")
+task = st.text_input("Enter your task")
 
-
-# ---------- 4. Title ----------
-st.title("🚀 My Project")
-st.caption("TODO: say in one sentence what your app does")
-
-
-# ---------- 5. Inputs ----------
-# TODO: replace with your inputs (text_input, number_input, selectbox, slider...)
-text = st.text_input("Type something")
-
-
-# ---------- 6. Action + logic ----------
-# TODO: replace with what should happen when the user clicks
-if st.button("Add"):
-    if text:
-        st.session_state.entries.append(text)
-        st.success(f"Added: {text}")
+if st.button("Add Task"):
+    if task.strip():
+        st.session_state.tasks.append({
+            "name": task,
+            "completed": False
+        })
+        st.success("Task added successfully!")
     else:
-        st.warning("Please type something first.")
+        st.warning("Please enter a task.")
 
+st.divider()
 
-# ---------- 7. Output ----------
-# TODO: show your results: st.write, st.metric, st.table, st.bar_chart...
-st.subheader("Your items")
-if st.session_state.entries:
-    for number, item in enumerate(st.session_state.entries, start=1):
-        st.write(f"{number}. {item}")
+st.subheader("My Tasks")
+
+for i, item in enumerate(st.session_state.tasks):
+    col1, col2 = st.columns([4, 1])
+
+    with col1:
+        done = st.checkbox(
+            item["name"],
+            value=item["completed"],
+            key=f"task_{i}"
+        )
+        item["completed"] = done
+
+    with col2:
+        if st.button("Delete", key=f"delete_{i}"):
+            st.session_state.tasks.pop(i)
+            st.rerun()
+
+total = len(st.session_state.tasks)
+completed = sum(
+    task["completed"]
+    for task in st.session_state.tasks
+)
+pending = total - completed
+
+st.divider()
+
+st.subheader("📊 Task Progress")
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Total Tasks", total)
+col2.metric("Completed", completed)
+col3.metric("Pending", pending)
+
+if total > 0:
+    progress = completed / total
+    st.progress(progress)
+    st.write(f"Completion: {progress * 100:.0f}%")
 else:
-    st.info("Nothing yet. Add something above!")
+    st.info("Add your first task to get started!")

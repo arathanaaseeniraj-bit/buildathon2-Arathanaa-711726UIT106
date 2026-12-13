@@ -1,3 +1,33 @@
+<<<<<<< HEAD
+# 🚀 Project Name
+
+> **One sentence:** what does it do, and who is it for?
+
+**Tool:** Streamlit · **Made by:** Your Name (Register No.) · **Event:** Buildathon 2
+
+## ✨ Features
+- Feature 1
+- Feature 2
+- Feature 3
+
+## ▶️ How to run
+```powershell
+# Install the library this project needs
+pip install -r requirements.txt
+
+# Start the app (opens in the browser)
+streamlit run app.py
+```
+
+## 📸 Screenshot
+![screenshot](screenshot.png)
+
+## 🧠 What I learned
+- ...
+
+## 🔮 What I'd add next
+- ...
+=======
 # 🚀 Buildathon 2: Student Kit
 
 **KGISL Educational Institutions** · Fri 11 or Sat 12 Dec 2026
@@ -37,3 +67,4 @@ This repo is your workspace. Everything you make is saved here.
 | **One** of `project-streamlit/` `project-flask/` `project-pygame/` | `check_setup.py`, `.vscode/`, `.github/` |
 
 The 🔒 files open read-only, and Git won't save changes to them.
+>>>>>>> b02bcfcd1611944c0ca370508b8b24e5eb325d80
